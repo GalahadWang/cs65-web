@@ -23,18 +23,14 @@
               <input class="borderless-input" placeholder="search data" />
             </vue>
           </vue>
-          <vue style="color: #FFFFFF;font-size: 20px;margin-top: 10px;margin-left: auto;margin-right: auto;">Any
-            timeSince</vue>
-          <vue style="color: #FFFFFF;font-size: 20px;margin-top: 10px;margin-left: auto;margin-right: auto;">2024Since
+          <vue style="color: #FFFFFF;font-size: 20px;margin-top: 10px;margin-left: auto;margin-right: auto;">Before 2018
+           </vue>
+          <vue style="color: #FFFFFF;font-size: 20px;margin-top: 10px;margin-left: auto;margin-right: auto;">Before 2013
           </vue>
-          <vue style="color: #FFFFFF;font-size: 20px;margin-top: 10px;margin-left: auto;margin-right: auto;">2023Since
+          <vue style="color: #FFFFFF;font-size: 20px;margin-top: 10px;margin-left: auto;margin-right: auto;">Before 2008
           </vue>
-          <vue style="color: #FFFFFF;font-size: 20px;margin-top: 10px;margin-left: auto;margin-right: auto;">2020Custom
+          <vue style="color: #FFFFFF;font-size: 20px;margin-top: 10px;margin-left: auto;margin-right: auto;">Other
           </vue>
-          <vue style="color: #FFFFFF;font-size: 20px;margin-top: 10px;margin-left: auto;margin-right: auto;">range...
-          </vue>
-          <vue style="color: #FFFFFF;font-size: 20px;margin-top: 10px;margin-left: auto;margin-right: auto;">Sort by
-            date</vue>
         </vue>
         <div  class="rightView">
           <div class="item" v-for="(item, index) in baseData" :key="index">
@@ -57,11 +53,6 @@
                     text-overflow: ellipsis;">
                     <vue style="font-size: 20px;">{{item.content}}</vue>
                </vue>
-              <vue style="width: 100%;display: flex; flex-direction: row;">
-                  <vue style="font-size: 20px;color: #0b1ef0;">Save</vue>
-                  <vue style="width: 2px;height: 100%;background-color: #0b1ef0;margin-left: 20px;"></vue>
-                  <vue style="font-size: 20px;color: #0b1ef0;margin-left: 20px;">Cite</vue>
-              </vue>
             </vue>
           </div>
         </div>
