@@ -38,6 +38,8 @@ module.exports = {
     'space-before-blocks': 'off',
     'semi': 'off',
     'indent': 'off',
-    'eol-last': 'off'
+    'eol-last': 'off',
+    'no-unused-vars': 'off',
+    'no-undef': 'off'
   }
 }

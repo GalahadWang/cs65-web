@@ -1,7 +1,7 @@
 <!-- Sidebar.vue -->
 <template>
   <div class="sidebar">
-    <router-link to="/" class="sidebar-link">Home</router-link>
+    <router-link to="/HomeTab" class="sidebar-link">Home</router-link>
     <router-link to="/dashboard" class="sidebar-link">Dashboard</router-link>
     <router-link to="/Search" class="sidebar-link">Search</router-link>
   </div>
