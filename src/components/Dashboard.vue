@@ -99,7 +99,7 @@
                   >
                   </v-btn>
                 </v-img>
-                <div class="container">
+                <div style="padding: 0" class="container">
                   <DocumentList />
                 </div>
               </v-card>
@@ -318,3 +318,11 @@ export default {
   }
 }
 </script>
+<style scoped>
+.container{
+  max-width:1400px; 
+  height: 2000px;
+   box-sizing:border-box;
+  overflow:hidden;
+}
+<style/>

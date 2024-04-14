@@ -16,11 +16,6 @@ export default new Router({
       component: Home,
       children: [
         {
-          path: 'HomeTab',
-          name: 'HomeTab',
-          component: HomeTab
-        },
-        {
           path: 'Dashboard',
           name: 'Dashboard',
           component: Dashboard

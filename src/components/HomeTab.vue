@@ -1,5 +1,5 @@
 <template>
-  <div class="content">
+  <div class="homeContent">
     <div class="topView">
       <div class="searchLayout">
         <input class="text" placeholder="Exercise for the elderly" />
@@ -18,7 +18,7 @@
       <div class="rowBody">
         <div class="leftView">
           <div
-            style="margin-left: auto;margin-right: auto;box-sizing: border-box; display: flex; flex-direction: column; background-color: #FFFFFF; border-radius: 1px; width: calc(100% - 10px); padding: 2px; ">
+            style="margin-left: auto;margin-right: auto; display: flex; flex-direction: column; background-color: #FFFFFF; border-radius: 1px; width: calc(100% - 10px); padding: 2px; ">
             <div style="width: 40%;text-align: center;">
               <input class="borderless-input" placeholder="search data" />
             </div>
@@ -36,13 +36,14 @@
           <div class="item" v-for="(item, index) in baseData" :key="index">
             <div class="itemLine"></div>
             <div class="colom">
-              <div style="font-size: 30px;color: #0b1ef0;">
+              <div style="font-size: 30px;color: #0b1ef0;width:auto;">
                 {{item.title}}
               </div>
               <div style="font-size: 25px;color: rgb(49, 169, 85); display: -webkit-box;
                     -webkit-line-clamp: 1;
                     -webkit-box-orient: vertical;
                     overflow: hidden;
+                    width:auto;
                     text-overflow: ellipsis;">
                 {{getName(item)}}
               </div>
@@ -50,6 +51,7 @@
                     -webkit-line-clamp: 4;
                     -webkit-box-orient: vertical;
                     overflow: hidden;
+                    width:auto;
                     text-overflow: ellipsis;">
                     <div style="font-size: 20px;">{{item.content}}</div>
                </div>
@@ -150,17 +152,20 @@ export default {
 }
 </script>
 <style scoped>
-.content {
+.homeContent {
   display: flex;
   flex-direction: column;
-  width: 100%;
-  height: 100%;
-  box-sizing: border-box;
-  position: fixed;
+  width: calc(100vw - 300px) ; /* 适应可用空间 */
+
+  max-width:1200px;
+  overflow: auto;
+  margin: 0 auto ;
+  box-sizing:border-box;
 }
 
 .topView {
   display: flex;
+  margin:0 auto;
   flex-direction: column;
   width: 100%;
   height: 60px;
@@ -204,33 +209,31 @@ export default {
 }
 
 .rowView {
-  margin-bottom: 30px;
-  margin-top: 30px;
   display: flex;
   flex-direction: row;
   width: 100%;
   height: 30px;
+  margin:30px auto;
   align-content: center;
 }
 
 .body {
   display: flex;
   flex-direction: column;
-  width: 100%;
-  height: 100%;
+    width: 100%; /* 或 100% */
+    margin: 0 auto ;
 }
 
 .rowBody {
   display: flex;
   flex-direction: row;
-  width: 100%;
+  width: auto;
   height: 100%;
 }
 
 .leftView {
   padding: 10px 2px;
   display: flex;
-  box-sizing: border-box;
   flex-direction: column;
   border-radius: 10px;
   margin-top: 30px;
@@ -255,11 +258,8 @@ export default {
 .rightView {
   display: flex;
   flex-direction: column;
-  width: 100%;
-  height: calc(100vh - 200px);
-  overflow: auto;
+  width: calc( 100% - 200px);
   padding: 0 20px 20 px 50px;
-  box-sizing: border-box;
 }
 
 .item {
@@ -279,10 +279,12 @@ export default {
   margin-left: 20px;
   display: flex;
   flex-direction: column;
-  width: 100%;
+  width: 70%;
 }
 
 .noShowLine{
-  width: 100vw;height: 3px;background-color: #000000;
+  width: 100%;
+  height: 3px;
+  background-color: #000000;
 }
 </style>
