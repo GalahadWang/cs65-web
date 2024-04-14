@@ -1,64 +1,64 @@
 <template>
-  <vue class="content">
-    <vue class="topView">
-      <vue class="searchLayout">
+  <div class="content">
+    <div class="topView">
+      <div class="searchLayout">
         <input class="text" placeholder="Exercise for the elderly" />
-        <vue class="searchbg">
+        <div class="searchbg">
           <img class="searchImg" src="../assets/search.png" />
-        </vue>
-      </vue>
-    </vue>
-    <vue class="body">
-      <vue class="rowView">
-        <vue style="margin-left: 10px;font-size: 20px;">Ariticles</vue>
-        <vue style="margin-left: auto; margin-right: 30px; font-size: 20px;">Full View</vue>
-        <vue style="margin-right: 50px;font-size: 20px;">My profile</vue>
-      </vue>
-      <vue class="noShowLine"></vue>
-      <vue class="rowBody">
-        <vue class="leftView">
-          <vue
+        </div>
+      </div>
+    </div>
+    <div class="body">
+      <div class="rowView">
+        <div style="margin-left: 10px;font-size: 20px;">Ariticles</div>
+        <div style="margin-left: auto; margin-right: 30px; font-size: 20px;">Full View</div>
+        <div style="margin-right: 50px;font-size: 20px;">My profile</div>
+      </div>
+      <div class="noShowLine"></div>
+      <div class="rowBody">
+        <div class="leftView">
+          <div
             style="margin-left: auto;margin-right: auto;box-sizing: border-box; display: flex; flex-direction: column; background-color: #FFFFFF; border-radius: 1px; width: calc(100% - 10px); padding: 2px; ">
-            <vue style="width: 40%;text-align: center;">
+            <div style="width: 40%;text-align: center;">
               <input class="borderless-input" placeholder="search data" />
-            </vue>
-          </vue>
-          <vue style="color: #FFFFFF;font-size: 20px;margin-top: 10px;margin-left: auto;margin-right: auto;">Before 2018
-           </vue>
-          <vue style="color: #FFFFFF;font-size: 20px;margin-top: 10px;margin-left: auto;margin-right: auto;">Before 2013
-          </vue>
-          <vue style="color: #FFFFFF;font-size: 20px;margin-top: 10px;margin-left: auto;margin-right: auto;">Before 2008
-          </vue>
-          <vue style="color: #FFFFFF;font-size: 20px;margin-top: 10px;margin-left: auto;margin-right: auto;">Other
-          </vue>
-        </vue>
+            </div>
+          </div>
+          <div style="color: #FFFFFF;font-size: 20px;margin-top: 10px;margin-left: auto;margin-right: auto;">Before 2018
+           </div>
+          <div style="color: #FFFFFF;font-size: 20px;margin-top: 10px;margin-left: auto;margin-right: auto;">Before 2013
+          </div>
+          <div style="color: #FFFFFF;font-size: 20px;margin-top: 10px;margin-left: auto;margin-right: auto;">Before 2008
+          </div>
+          <div style="color: #FFFFFF;font-size: 20px;margin-top: 10px;margin-left: auto;margin-right: auto;">Other
+          </div>
+        </div>
         <div  class="rightView">
           <div class="item" v-for="(item, index) in baseData" :key="index">
-            <vue class="itemLine"></vue>
-            <vue class="colom">
-              <vue style="font-size: 30px;color: #0b1ef0;">
+            <div class="itemLine"></div>
+            <div class="colom">
+              <div style="font-size: 30px;color: #0b1ef0;">
                 {{item.title}}
-              </vue>
-              <vue style="font-size: 25px;color: rgb(49, 169, 85); display: -webkit-box;
+              </div>
+              <div style="font-size: 25px;color: rgb(49, 169, 85); display: -webkit-box;
                     -webkit-line-clamp: 1;
                     -webkit-box-orient: vertical;
                     overflow: hidden;
                     text-overflow: ellipsis;">
                 {{getName(item)}}
-              </vue>
-              <vue style="  display: -webkit-box;
+              </div>
+              <div style="  display: -webkit-box;
                     -webkit-line-clamp: 4;
                     -webkit-box-orient: vertical;
                     overflow: hidden;
                     text-overflow: ellipsis;">
-                    <vue style="font-size: 20px;">{{item.content}}</vue>
-               </vue>
-            </vue>
+                    <div style="font-size: 20px;">{{item.content}}</div>
+               </div>
+            </div>
           </div>
         </div>
-      </vue>
-    </vue>
-  </vue>
+      </div>
+    </div>
+  </div>
 </template>
 <script>
 export default {
