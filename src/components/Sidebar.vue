@@ -1,9 +1,9 @@
 <!-- Sidebar.vue -->
 <template>
   <div class="sidebar">
-    <router-link to="/HomeTab" class="sidebar-link">Home</router-link>
-    <router-link to="/dashboard" class="sidebar-link">Dashboard</router-link>
-    <router-link to="/Search" class="sidebar-link">Search</router-link>
+    <router-link to="/" class="sidebar-link"><i class="el-icon-menu"></i>&nbsp;&nbsp;Home</router-link>
+    <router-link to="/dashboard" class="sidebar-link"><i class="el-icon-data-board"></i>&nbsp;&nbsp;Dashboard</router-link>
+    <router-link to="/Search" class="sidebar-link"><i class="el-icon-search"></i>&nbsp;&nbsp;Search</router-link>
   </div>
 </template>
 
@@ -32,7 +32,7 @@ export default {
   padding: 30px;
   color: white;
   text-decoration: none;
-  text-align: center;
+  text-align: left;
 }
 
 .sidebar-link:hover {

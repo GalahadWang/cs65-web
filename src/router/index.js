@@ -2,9 +2,8 @@ import Vue from 'vue'
 import Router from 'vue-router'
 import Dashboard from '@/components/Dashboard'
 import Home from '@/components/Home'
-import Content from '@/components/Content'
 import Search from '@/views/Search'
-import HomeTab from '@/components/HomeTab'
+import Content from '@/components/Content'
 
 Vue.use(Router)
 
@@ -15,6 +14,11 @@ export default new Router({
       name: 'Home',
       component: Home,
       children: [
+        {
+          path: '/',
+          name: 'Content',
+          component: Content
+        },
         {
           path: 'Dashboard',
           name: 'Dashboard',
