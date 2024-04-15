@@ -51,10 +51,8 @@
                   </v-scale-transition>
                 </v-row>
               </v-img>
-              <v-card-title
-                  height="50"
-                >
-                  fig x: title
+              <v-card-title class="subtitle-2" height="50">
+                  {{ card.ShortTitle }}
                 </v-card-title>
             </v-card>
           </v-slide-item>
@@ -121,6 +119,7 @@ export default {
     model: null,
     cards: [
       { title: 'Fig 3. Physical activity in all populations and locations by type of activity',
+        ShortTitle: 'Physical Activity',
         src: require('@/assets/fig1.jpg'),
         areas: [
           { top: '180px', left: '299px', width: '50px', height: '50px', name: 'Area 1.1.1' },
@@ -158,6 +157,7 @@ export default {
         ]
       },
       { title: 'Fig 7. Physical activity in all locations by type of structured exercise',
+        ShortTitle: 'Structured Exercise',
         src: require('@/assets/fig2.jpg'),
         areas: [
           { top: '137px', left: '273px', width: '50px', height: '50px', name: 'Area 2.1.1' },
@@ -211,6 +211,7 @@ export default {
         ]
       },
       { title: 'Fig 14. Physical activity in all locations by type of recreation_sport',
+        ShortTitle: 'Recreational Activities',
         src: require('@/assets/fig3.jpg'),
         areas: [
           { top: '142px', left: '263px', width: '50px', height: '50px', name: 'Area 3.1.1' },
@@ -264,6 +265,7 @@ export default {
         ]
       },
       { title: 'Fig 13. Physical activity in all populations and locations by type of multi-component exercise',
+        ShortTitle: 'Multi-Component Exercise Programs',
         src: require('@/assets/fig4.jpg'),
         areas: [
           { top: '172px', left: '302px', width: '50px', height: '50px', name: 'Area 4.1.1' },
