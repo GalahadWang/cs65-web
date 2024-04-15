@@ -94,67 +94,67 @@ export default {
       baseData: [{
         "title": "Multicentre cluster randomised trial comparing a community group exercise programme and home-based exercise with usual care for people aged 65 years and over in primary care",
         "name": [
-          "Iliffe et al 2014"
+          "S. K. Iliffe, D.: Morris, R.: Masud, T.: Gage, H.: Skelton, D.: Dinan, S.: Bowling, A.: Griffin, M.: Haworth, D.: Swanwick, G.: Carpenter, H.: Kumar, A.: Stevens, Z.: Gawler, S.: Barlow, C.: Cook, J.: Belcher, C., 2014"
         ],
         "content": "10.3310/hta18490"
          }, {
         "title": "A post-hospital home exercise program improved mobility but increased falls in older people: a randomised controlled trial",
         "name": [
-          "Sherrington et al 2014"
+          "C. L. Sherrington, S. R.; Vogler, C. M.; Close, J. C.; Howard, K.; Dean, C. M.; Heller, G. Z.; Clemson, L.; O'Rourke, S. D.; Ramsay, E.; Barraclough, E.; Herbert, R. D.; Cumming, R. G., 2014"
         ],
         "content": "10.1371/journal.pone.0104412"
         }, {
         "title": "Effect of a Home-Based Exercise Program on Subsequent Falls Among Community-Dwelling High-Risk Older Adults After a Fall: A Randomized Clinical Trial",
         "name": [
-          "Liu-Ambrose et al 2019"
+          "T. D. Liu-Ambrose, J. C.; Best, J. R.; Dian, L.; Madden, K.; Cook, W.; Hsu, C. L.; Khan, K. M., 2019"
         ],
         "content": "10.1001/jama.2019.5795"
         }, {
         "title": "Effects of a simple home-based exercise program on fall prevention in older adults: A 12-month primary care setting, randomized controlled trial",
         "name": [
-          "Boongird et al 2017"
+          "C. K. Boongird, P.; Phiphadthakusolkul, S.; Rattanasiri, S.; Thakkinstian, A., 2017"
         ],
         "content": "10.1111/ggi.13052"
         }, {
         "title": "Pragmatic exercise-oriented prevention of falls among the elderly: a population-based, randomized, controlled trial",
         "name": [
-          "Luukinen et al 2007"
+          "H. L. Luukinen, S.; Jokelainen, J.; Väänänen-Sainio, R.; Lotvonen, S.; Koistinen, P., 2007"
         ],
         "content": "10.1016/j.ypmed.2006.09.011"
         }, {
         "title": "Randomised factorial trial of falls prevention among older people living in their own homes",
         "name": [
-          "Day et al 2002"
+          "L. F. Day, Brian;Gordon, Ian;Fitzharris, Michael;Flamer, Harold;Lord, Stephen, 2002"
         ],
         "content": "10.1136/bmj.325.7356.128"
        }, {
         "title": "Randomised controlled trial of a general practice programme of home based exercise to prevent falls in elderly women",
         "name": [
-          "Campbell  et al 1997"
+          "A. J. R. Campbell, M. C.; Gardner, M. M.; Norton, R. N.; Tilyard, M. W.; Buchner, D. M., 1997"
         ],
         "content": "10.1136/bmj.315.7115.1065"
         }, {
         "title": "Effectiveness and economic evaluation of a nurse delivered home exercise programme to prevent falls. 1: Randomised controlled trial",
         "name": [
-          "Robertson  et al 2001"
+          "M. C. D. Robertson, N.;Gardner, M. M.;Campbell, A. J., 2001"
         ],
         "content": "10.1136/bmj.322.7288.697"
         }, {
         "title": "Effect of impact exercise on bone mineral density in elderly women with low BMD: a population-based randomized controlled 30-month intervention",
         "name": [
-          "Korpelainen et al 2006"
+          "R. K.-K. Korpelainen, S.; Heikkinen, J.; Väänänen, K.; Korpelainen, J., 2006"
         ],
         "content": "10.1007/s00198-005-1924-2"
         }, {
         "title": "Effectiveness of a targeted exercise intervention in reversing older people's mild balance dysfunction: a randomized controlled trial",
         "name": [
-          "Yang et al 2012"
+          "X. J. H. Yang, K.;Moore, K.;Williams, S.;Dowson, L.;Borschmann, K.;Simpson, J. A.;Dharmage, S. C., 2012"
         ],
         "content": "10.2522/ptj.20100289"
         }, {
         "title": "Integration of balance and strength training into daily life activity to reduce rate of falls in older people (the LiFE study): randomised parallel trial",
         "name": [
-          "Clemson et al 2012"
+          "L. F. S. Clemson, Maria A; Bundy, Anita; Cumming, Robert G; Manollaras, Kate; O’Loughlin, Patricia; Black, Deborah, 2012"
         ],
         "content": "10.1136/bmj.e4547"
         }]
