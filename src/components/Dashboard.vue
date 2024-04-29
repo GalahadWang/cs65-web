@@ -92,7 +92,7 @@
                     v-for="(area, index) in cards.at(model).areas"
                     :key="index"
                     :style="{ position: 'absolute', top: area.top, left: area.left, width: area.width, height: area.height }"
-                    @click="handleAreaClick(area)"
+                    @click="handleAreaClick()"
                     color="blue"
                   >
                   </v-btn>
@@ -111,6 +111,7 @@
 
 <script>
 import DocumentList from './HomeTab.vue';
+import axios from 'axios';
 export default {
   components: {
     DocumentList
@@ -315,7 +316,17 @@ export default {
   methods: {
     handleImageClick () {
     },
-    handleAreaClick (area) {
+    handleAreaClick () {
+      axios.post('http://localhost:8081/maindata/mainSearch', {
+        "typeOfPA":["Overall activity"],
+        "paOutcomesReported":["Yes"],
+      })
+      .then(response => {
+         this.$emit('dataReceived', response.data);
+      })
+      .catch(error => {
+        console.error(error);
+      });
     }
   }
 }
