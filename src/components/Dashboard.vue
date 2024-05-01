@@ -93,7 +93,7 @@
                     :key="index"
                     :style="{ position: 'absolute', top: area.top, left: area.left, width: area.width, height: area.height }"
                     @click="handleAreaClick(area.name)"
-                    color="blue"
+                    color="transparent"
                   >
                   </v-btn>
                 </v-img>
@@ -120,7 +120,8 @@ export default {
     model: null,
     attributes: [
       { figs: 1,
-        rows: [[""],["Overall activity"],["Structured exercise","Exercise-based videogame"],["Recreation","Sport"]],
+        rowsTitle:["typeOfPA","typeOfPA","typeOfPA","typeOfPA",],
+        rows: [[],["Overall activity"],["Structured exercise"],["Recreation"]],
         cols: [
           [""],
           ["paOutcomesReported"],
@@ -133,16 +134,46 @@ export default {
         ]
       },
       { figs: 2,
-        rows: [[""],[""],[""],[""],[""],[""]],
-        cols: [{},{},{},{},{},{},{},{}]
+        rowsTitle:["typeOfPA","typeOfPADescription","typeOfPADescription","typeOfPADescription","typeOfPADescription","typeOfPADescription",],
+        rows: [["Structured exercise"],[""],[""],["Walking/wheeling "],["Endurance"],["Multi-component "]],
+        cols: [
+          [""],
+          ["paOutcomesReported"],
+          ["fallsOutcomesReported"],
+          ["intrinsicCapacityPhysicalDomainOutcomesReported"],
+          ["faPhysicalDomainOutcomesReported"],
+          ["faSocialDomainOutcomesReported"],
+          ["faCognitiveEmotionalDomainOutcomesReported"],
+          ["wellbeingAndQualityOfLifeOutcomesReported"]
+        ]
       },
       { figs: 3,
-        rows: [[""],[""],[""],[""],[""],[""]],
-        cols: [[""],[""],[""],[""],[""],[""]]
+        rowsTitle:["typeOfPA","typeOfPADescription","typeOfPADescription","typeOfPADescription","typeOfPADescription","typeOfPA",],
+        rows: [["Recreation"],["Tai Chi "],["Yoga","Pilates"],["Dance"],[""],["Competitive sport"]],
+        cols: [
+          [""],
+          ["paOutcomesReported"],
+          ["fallsOutcomesReported"],
+          ["intrinsicCapacityPhysicalDomainOutcomesReported"],
+          ["faPhysicalDomainOutcomesReported"],
+          ["faSocialDomainOutcomesReported"],
+          ["faCognitiveEmotionalDomainOutcomesReported"],
+          ["wellbeingAndQualityOfLifeOutcomesReported"]
+        ]
       },
       { figs: 4,
+        rowsTitle:["typeOfPA","typeOfPADescription","typeOfPADescription","typeOfPADescription","typeOfPA",],
         rows: [[""],[""],[""],[""],[""],[""]],
-        cols: [{},{},{},{},{},{},{},{}]
+        cols: [
+          [""],
+          ["paOutcomesReported"],
+          ["fallsOutcomesReported"],
+          ["intrinsicCapacityPhysicalDomainOutcomesReported"],
+          ["faPhysicalDomainOutcomesReported"],
+          ["faSocialDomainOutcomesReported"],
+          ["faCognitiveEmotionalDomainOutcomesReported"],
+          ["wellbeingAndQualityOfLifeOutcomesReported"]
+        ]
       }
     ],
     cards: [
@@ -345,22 +376,41 @@ export default {
     },
     handleAreaClick (name) {
       const [fig, row, col] = name.split('.');
+      
+      if(col!=1){
+        const rowsTitleString = this.attributes[fig-1].rowsTitle.at(row-1);
+        const rowString = this.attributes[fig-1].rows.at(row-1);
+        const colString = this.attributes[fig-1].cols.at(col-1);
 
-      const rowString = this.attributes[fig-1].rows.at(row-1);
-      const colString = this.attributes[fig-1].cols.at(col-1);
+        const postData = {
+          [rowsTitleString]:rowString,
+          [colString]:["Yes"]
+        };
+        
+        axios.post('http://localhost:8081/maindata/mainSearch', postData)
+        .then(response => {
+          this.$emit('dataReceived', response.data);
+        })
+        .catch(error => {
+          console.error(error);
+        });
 
-      const postData = {
-        "typeOfPA":rowString,
-        [colString]:["Yes"],
-      };
+      }else{
+        const rowsTitleString = this.attributes[fig-1].rowsTitle.at(row-1);
+        const rowString = this.attributes[fig-1].rows.at(row-1);
 
-      axios.post('http://localhost:8081/maindata/mainSearch', postData)
-      .then(response => {
-         this.$emit('dataReceived', response.data);
-      })
-      .catch(error => {
-        console.error(error);
-      });
+        const postData = {
+          [rowsTitleString]:rowString,
+        };
+
+        axios.post('http://localhost:8081/maindata/mainSearchFirstColumn', postData)
+        .then(response => {
+          this.$emit('dataReceived', response.data);
+        })
+        .catch(error => {
+          console.error(error);
+        });
+      }
     }
   }
 }
