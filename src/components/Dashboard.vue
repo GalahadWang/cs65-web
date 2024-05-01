@@ -135,7 +135,7 @@ export default {
       },
       { figs: 2,
         rowsTitle:["typeOfPA","typeOfPADescription","typeOfPADescription","typeOfPADescription","typeOfPADescription","typeOfPADescription",],
-        rows: [["Structured exercise"],[""],[""],["Walking/wheeling "],["Endurance"],["Multi-component "]],
+        rows: [["Structured exercise"],[""],[""],["Walking/wheeling "],["Endurance"],["Multi-component "]],
         cols: [
           [""],
           ["paOutcomesReported"],
@@ -149,7 +149,7 @@ export default {
       },
       { figs: 3,
         rowsTitle:["typeOfPA","typeOfPADescription","typeOfPADescription","typeOfPADescription","typeOfPADescription","typeOfPA",],
-        rows: [["Recreation"],["Tai Chi "],["Yoga","Pilates"],["Dance"],[""],["Competitive sport"]],
+        rows: [["Recreation"],["Tai Chi "],["Yoga","Pilates"],["Dance "],[""],["Competitive sport"]],
         cols: [
           [""],
           ["paOutcomesReported"],
