@@ -98,7 +98,7 @@
                   </v-btn>
                 </v-img>
                 <div style="padding: 0" class="container">
-                  <DocumentList />
+                  <DocumentList :baseData = "baseData"/>
                 </div>
               </v-card>
             </v-row>
@@ -369,7 +369,8 @@ export default {
           { top: '460px', left: '806px', width: '50px', height: '50px', name: '4.5.8' }
         ]
       }
-    ]
+    ],
+    baseData:[]
   }),
   methods: {
     handleImageClick () {
@@ -405,7 +406,7 @@ export default {
 
         axios.post('http://localhost:8081/maindata/mainSearchFirstColumn', postData)
         .then(response => {
-          this.$emit('dataReceived', response.data);
+          this.baseData = response.data
         })
         .catch(error => {
           console.error(error);

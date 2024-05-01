@@ -40,6 +40,10 @@ module.exports = {
     'indent': 'off',
     'eol-last': 'off',
     'no-unused-vars': 'off',
-    'no-undef': 'off'
+    'no-undef': 'off',
+    'no-tabs':'off',
+    'object-property-newline':'off',
+    'no-multi-spaces':'off',
+    'spaced-comment':'off'
   }
 }
