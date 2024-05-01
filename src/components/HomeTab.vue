@@ -107,7 +107,7 @@ export default {
   watch: {
      baseData: {
       handler(newVal) {
-        this.data = newVal;
+        this.data = newVal.data;
         this.showData = this.data
       }
     }
