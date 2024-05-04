@@ -390,7 +390,7 @@ export default {
         
         axios.post('http://localhost:8081/maindata/mainSearch', postData)
         .then(response => {
-          this.$emit('dataReceived', response.data);
+          this.baseData = response.data
         })
         .catch(error => {
           console.error(error);
