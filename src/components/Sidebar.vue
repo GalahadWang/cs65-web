@@ -31,25 +31,50 @@ export default {
       
       const data = await response.json();
       
-      // 构建文献引用
-      const references = data.data.map(item => {
-        // 删除倒数第六位
-        const authorYearWithoutSixth = item.authorYear.substring(0, item.authorYear.length - 6) + item.authorYear.substring(item.authorYear.length - 5);
-        // 获取最后四位年份
-        const year = authorYearWithoutSixth.slice(-4);
-        // 在最后四位年份前后加上括号
-        const authorYearFormatted = `${authorYearWithoutSixth.slice(0, -4)}(${year})`;
-        return `${authorYearFormatted}. ${item.title}. doi: ${item.doi}`;
-        });
+      let bibEntries = '';
+      // 处理每个返回的数据项
+      for (const item of data.data) {
+        const { firstAuthor, year, title, doi, authorYear } = item;
 
-      // 将文献引用转换为字符串
-      const referencesString = references.join('\n\n');
+        // 将作者和年份解析为数组
+        const authorsAndYear = authorYear.split(/\.[:|,] /);
+        const authors = authorsAndYear.slice(0, -1); // 去除最后的年份部分
+        const parsedYear = authorsAndYear[authorsAndYear.length - 1]; // 获取年份部分
 
-       // 在控制台输出reference数据
-       console.log(references);
+        // 构建哈佛格式的引用
+        const harvardCitation = `${authors.join(', ')} (${parsedYear}) "${title}", DOI: ${doi}`;
+        
+        const bibEntry = `@article{${doi},\n` + 
+        `  author = {${authors}},\n` + 
+        `  title = {${title}},\n` + 
+        `  year = {${parsedYear}},\n` + 
+        `  doi = {${doi}},\n` + 
+        ` }\n\n`;
+
+        bibEntries += bibEntry;
+        console.log("Harvard Format:", harvardCitation);
+        console.log("BibTeX Format:", bibEntry);
+      }
+      
+      // // 构建文献引用
+      // const references = data.data.map(item => {
+      //   // 删除倒数第六位
+      //   const authorYearWithoutSixth = item.authorYear.substring(0, item.authorYear.length - 6) + item.authorYear.substring(item.authorYear.length - 5);
+      //   // 获取最后四位年份
+      //   const year = authorYearWithoutSixth.slice(-4);
+      //   // 在最后四位年份前后加上括号
+      //   const authorYearFormatted = `${authorYearWithoutSixth.slice(0, -4)}(${year})`;
+      //   return `${authorYearFormatted}. ${item.title}. doi: ${item.doi}`;
+      //   });
+
+      // // 将文献引用转换为字符串
+      // const referencesString = references.join('\n\n');
+
+      //  // 在控制台输出reference数据
+      //  console.log(references);
 
       // 创建一个Blob对象，并将字符串数据放入其中
-      const blob = new Blob([referencesString], { type: 'text/plain' });
+      const blob = new Blob([bibEntries], { type: 'text/plain' });
 
       // 创建一个URL对象，用于生成文件下载链接
       const url = window.URL.createObjectURL(blob);
@@ -57,7 +82,7 @@ export default {
       // 创建一个<a>标签，设置其href属性为URL对象，并设置download属性为文件名
       const link = document.createElement('a');
       link.href = url;
-      link.setAttribute('download', 'References.txt');
+      link.setAttribute('download', 'References.bib');
 
       // 将<a>标签添加到页面中
       document.body.appendChild(link);
@@ -67,7 +92,7 @@ export default {
 
       // 释放URL对象，以防内存泄漏
       window.URL.revokeObjectURL(url);
-
+    
     } catch (error) {
       console.error('There was a problem with the fetch operation:', error);
     }
