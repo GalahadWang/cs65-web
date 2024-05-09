@@ -135,7 +135,7 @@ export default {
       },
       { figs: 2,
         rowsTitle:["typeOfPA","typeOfPADescription","typeOfPADescription","typeOfPADescription","typeOfPADescription","typeOfPADescription",],
-        rows: [["Structured exercise"],[""],[""],["Walking/wheeling "],["Endurance"],["Multi-component "]],
+        rows: [["Structured exercise"],["Balance"],["Strength, resistance, power "],["Walking/wheeling "],["Endurance"],["Multi-component "]],
         cols: [
           [""],
           ["paOutcomesReported"],
@@ -163,7 +163,7 @@ export default {
       },
       { figs: 4,
         rowsTitle:["typeOfPA","typeOfPADescription","typeOfPADescription","typeOfPADescription","typeOfPA",],
-        rows: [[""],[""],[""],[""],[""],[""]],
+        rows: [[""],["balance"],["strength"],["walking"],["endurance"]],
         cols: [
           [""],
           ["paOutcomesReported"],
@@ -378,7 +378,8 @@ export default {
     handleAreaClick (name) {
       const [fig, row, col] = name.split('.');
       
-      if(col!=1){
+      if(fig != 4){
+        if(col!=1){
         const rowsTitleString = this.attributes[fig-1].rowsTitle.at(row-1);
         const rowString = this.attributes[fig-1].rows.at(row-1);
         const colString = this.attributes[fig-1].cols.at(col-1);
@@ -395,22 +396,54 @@ export default {
         .catch(error => {
           console.error(error);
         });
+        }else{
+          const rowsTitleString = this.attributes[fig-1].rowsTitle.at(row-1);
+          const rowString = this.attributes[fig-1].rows.at(row-1);
 
+          const postData = {
+            [rowsTitleString]:rowString,
+          };
+
+          axios.post('http://localhost:8081/maindata/mainSearchFirstColumn', postData)
+          .then(response => {
+            this.baseData = response.data
+          })
+          .catch(error => {
+            console.error(error);
+          });
+        }
       }else{
-        const rowsTitleString = this.attributes[fig-1].rowsTitle.at(row-1);
+        if(col!=1){
         const rowString = this.attributes[fig-1].rows.at(row-1);
+        const colString = this.attributes[fig-1].cols.at(col-1);
 
         const postData = {
-          [rowsTitleString]:rowString,
+          [rowString]:["Yes"],
+          [colString]:["Yes"]
         };
-
-        axios.post('http://localhost:8081/maindata/mainSearchFirstColumn', postData)
+        
+        axios.post('http://localhost:8081/maindata/figFive', postData)
         .then(response => {
           this.baseData = response.data
         })
         .catch(error => {
           console.error(error);
         });
+        }else{
+          const rowString = this.attributes[fig-1].rows.at(row-1);
+
+          const postData = {
+            [rowString]:["Yes"]
+          };
+
+          axios.post('http://localhost:8081/maindata/figFiveFirstColumn', postData)
+          .then(response => {
+            this.baseData = response.data
+          })
+          .catch(error => {
+            console.error(error);
+          });
+        }
       }
     }
   }
