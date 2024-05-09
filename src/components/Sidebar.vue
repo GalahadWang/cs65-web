@@ -42,7 +42,7 @@ export default {
         const parsedYear = authorsAndYear[authorsAndYear.length - 1]; // 获取年份部分
 
         // 构建哈佛格式的引用
-        const harvardCitation = `${authors.join(', ')} (${parsedYear}) "${title}", DOI: ${doi}`;
+        const harvardCitation = `${authors.join('; ')} (${parsedYear}) "${title}", DOI: ${doi}`;
         
         const bibEntry = `@article{${doi},\n` + 
         `  author = {${authors}},\n` + 
