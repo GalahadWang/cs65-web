@@ -9,11 +9,11 @@
       </div>
     </div>
     <div class="body">
-      <div class="rowView">
+      <!-- <div class="rowView">
         <div style="margin-left: 10px;font-size: 20px;">Ariticles</div>
         <div style="margin-left: auto; margin-right: 30px; font-size: 20px;">Full View</div>
         <div style="margin-right: 50px;font-size: 20px;">My profile</div>
-      </div>
+      </div> -->
       <div class="noShowLine"></div>
       <div class="rowBody">
         <div class="leftView">
@@ -24,38 +24,52 @@
               <input class="borderless-input" placeholder="search data" v-model="yearStr" @keyup.enter="yearEnter" />
             </div>
             </div>
-            <div style="color: #FFFFFF;font-size: 15px;margin-top: 10px;margin-left: auto;margin-right: auto;" @click="yearClick('2018')">Before 2018
+            <div class="block" style="margin-top: 10px;">
+              <el-date-picker
+                v-model="yearStart"
+                type="year"
+                placeholder="Start"
+                editable="false"
+                @change="yearStartClick()">
+              </el-date-picker>
+              <el-date-picker
+                v-model="yearEnd" 
+                type="year"
+                placeholder="End"
+                editable="false"
+                @change="yearEndClick()">
+              </el-date-picker>
             </div>
-            <div style="color: #FFFFFF;font-size: 15px;margin-top: 10px;margin-left: auto;margin-right: auto;" @click="yearClick('2013')">Before 2013
-            </div>
-            <div style="color: #FFFFFF;font-size: 15px;margin-top: 10px;margin-left: auto;margin-right: auto;" @click="yearClick('2008')">Before 2008
-            </div>
-            <div style="color: #FFFFFF;font-size: 15px;margin-top: 10px;margin-left: auto;margin-right: auto;" @click="yearClick('Other')">Other
-            </div>
+            <el-button type="text" class="leftboxItem" :style="{'color':year == 2018?'#3BCDE0':'#FFFFFF'}"  @click="yearClick('2018')">Before 2018
+            </el-button>
+            <el-button type="text" class="leftboxItem" :style="{'color':year == 2013?'#3BCDE0':'#FFFFFF'}"  @click="yearClick('2013')">Before 2013
+            </el-button>
+            <el-button type="text" class="leftboxItem" :style="{'color':year == 2008?'#3BCDE0':'#FFFFFF'}"  @click="yearClick('2008')">Before 2008
+            </el-button>
+            <el-button type="text" class="leftboxItem" :style="{'color':year == 'Other'?'#3BCDE0':'#FFFFFF'}"  @click="yearClick('Other')">Other
+            </el-button>
           </div>
           <div class="leftbox" >
-           
             <div style="color: #FFFFFF;font-size: 15px;margin-top: 10px;margin-left: auto;margin-right: auto;" >Sort by year
             </div>
-            <div style="color: #FFFFFF;font-size: 12px;margin-top: 10px;margin-left: auto;margin-right: auto;" @click="sortClick('ascending order')"> ascending order
-            </div>
-            <div style="color: #FFFFFF;font-size: 12px;margin-top: 10px;margin-left: auto;margin-right: auto;"  @click="sortClick('descending order')"> descending order
-            </div>
+            <el-button type="text" class="leftboxItem" :style="{'color':sort == 'ascending order'?'#3BCDE0':'#FFFFFF'}"  @click="sortClick('ascending order')"> ascending order
+            </el-button>
+            <el-button type="text" class="leftboxItem" :style="{'color':sort == 'descending order'?'#3BCDE0':'#FFFFFF'}"  @click="sortClick('descending order')"> descending order
+            </el-button>
             <div style="color: #FFFFFF;font-size: 15px;margin-top: 10px;margin-left: auto;margin-right: auto;"> Sort by Author
             </div>
-            <div style="color: #FFFFFF;font-size: 12px;margin-top: 10px;margin-left: auto;margin-right: auto;" @click="sortClick('Author A-Z')"> A-Z
-            </div>
-            <div style="color: #FFFFFF;font-size: 12px;margin-top: 10px;margin-left: auto;margin-right: auto;" @click="sortClick('Author Z-A')">  Z-A
-            </div>
+            <el-button type="text" class="leftboxItem" :style="{'color':sort == 'Author A-Z'?'#3BCDE0':'#FFFFFF'}"   @click="sortClick('Author A-Z')"> A-Z
+            </el-button>
+            <el-button type="text" class="leftboxItem" :style="{'color':sort == 'Author Z-A'?'#3BCDE0':'#FFFFFF'}"  @click="sortClick('Author Z-A')">  Z-A
+            </el-button>
             <div style="color: #FFFFFF;font-size: 15px;margin-top: 10px;margin-left: auto;margin-right: auto;"> Sort by Title 
             </div>
-            <div style="color: #FFFFFF;font-size: 12px;margin-top: 10px;margin-left: auto;margin-right: auto;" @click="sortClick('Title A-Z')"> A-Z
-            </div>
-            <div style="color: #FFFFFF;font-size: 12px;margin-top: 10px;margin-left: auto;margin-right: auto;" @click="sortClick('Title Z-A')">  Z-A
-
-            </div>
+            <el-button type="text" class="leftboxItem" :style="{'color':sort == 'Title A-Z'?'#3BCDE0':'#FFFFFF'}"   @click="sortClick('Title A-Z')"> A-Z
+            </el-button>
+            <el-button  type="text" class="leftboxItem" :style="{'color':sort == 'Title Z-A'?'#3BCDE0':'#FFFFFF'}"  @click="sortClick('Title Z-A')">  Z-A
+            </el-button>
           </div>
-          
+          <el-button  class="initialization" size="small"  @click="initialization">List initialization</el-button>
         </div>
         <div  class="rightView">
           <div class="item" v-for="(item, index) in showData" :key="index">
@@ -71,7 +85,7 @@
                     width:auto;
                     text-align: left;
                     text-overflow: ellipsis;">
-                {{item.authorYear}}
+                {{item.firstAuthor}}
               </div>
               <div style="  display: -webkit-box;
                     -webkit-line-clamp: 4;
@@ -101,6 +115,8 @@ export default {
       title:'',
       year:'',
       sort:'',
+      yearStart:'',
+      yearEnd:''
     }
   },
   props: ['baseData'],
@@ -121,12 +137,22 @@ export default {
       );
       changeList()
     },
-    yearEnter(){
+    yearClean(isCleanYearStr,isCleanYearStartAndEnd){
+      if(isCleanYearStr){
+        this.yearStr = ''
+      }
+      if(isCleanYearStartAndEnd){
+        this.yearStart = ''
+        this.yearEnd = ''
+      }
       this.year = ''
+    },
+    yearEnter(){
+      this.yearClean(false,true)
       this.changeList()
     },
     yearClick(type){
-      this.yearStr = ''
+      this.yearClean(true,true)
       this.year = type
       this.changeList()
     },
@@ -134,14 +160,51 @@ export default {
       this.sort = type
       this.changeList()
     },
+    initialization(){
+      this.yearClean(true,true)
+      this.sort = ''
+      this.changeList()
+    },
+    yearEndClick(){
+      this.yearClean(true,false)
+      if(this.yearStart!=''){
+        if(this.yearStart > this.yearEnd){
+          this.$notify({
+            message: 'Please enter the correct year',
+            type: 'warning'
+          });
+          this.yearEnd = ''
+        }else{
+          this.changeList()
+        }
+      }
+    },
+    yearStartClick(){
+      this.yearClean(true,false)
+      if(this.yearEnd!=''){
+        if(this.yearStart > this.yearEnd){
+          this.$notify({
+            message: 'Please enter the correct year',
+            type: 'warning'
+          });
+          this.yearEnd = ''
+        }else{
+          this.changeList()
+        }
+      }
+    },
     changeList(){
       var newVal = this.data
       if(this.year == ''){
         if(this.yearStr == ''){
-            newVal = this.data
+            if(this.yearStart != '' && this.yearEnd != ''){
+              newVal =  newVal.filter(item => 
+                item.year>=this.yearStart && item.year<=this.yearEnd
+              );
+            }
         }else{
           this.year = ''
-         newVal =  newVal.filter(item => 
+          newVal =  newVal.filter(item => 
             item.year == this.yearStr
           );
         }
@@ -192,8 +255,8 @@ export default {
         });
       }else if(this.sort == 'Title A-Z'){
         newVal.sort(function(a, b) {
-          let nameA = a.firstAuthor[0].toLowerCase();
-          let nameB = b.firstAuthor[0].toLowerCase();
+          let nameA = a.title[0].toLowerCase();
+          let nameB = b.title[0].toLowerCase();
           if (nameA < nameB) {
             return -1;  
           }
@@ -238,7 +301,7 @@ export default {
   flex-direction: column;
   width: 100%;
   height: 60px;
-  background: #313CA9;
+  background: #8244FD;
 }
 
 .searchLayout {
@@ -305,16 +368,18 @@ export default {
   flex-direction: column;
   border-radius: 10px;
   height: 100%;
-  width: 200px;
+  width: 300px;
 }
 .leftbox{
   padding: 10px 2px;
   border-radius: 10px;
   margin-top: 30px;
   width: 200px;
+  display: flex;
+  flex-direction: column;
   align-content: center;
   justify-content: center;
-  background: #313CA9;
+  background: #8244FD;
 }
 .borderless-input {
   border: none;
@@ -346,7 +411,7 @@ export default {
   margin-left: 30px;
   width: 10px ;
   height: 100%;
-  background-color: #313CA9;
+  background-color: #8244FD;
 }
 
 .colom {
@@ -359,5 +424,20 @@ export default {
  width: 100% ;
  height: 3px ;
  background-color: #000000 ;
+}
+.leftboxItem{
+  margin-left: auto;
+  margin-right: auto;
+  font-size: 12px;
+  color: #FFFFFF;
+}
+.initialization{
+  width: 200px;
+  margin-top: 20px;
+  font-size: 15px;
+}
+.block{
+  display: flex;
+  flex-direction: row;
 }
 </style>
