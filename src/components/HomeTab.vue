@@ -85,7 +85,7 @@
                     width:auto;
                     text-align: left;
                     text-overflow: ellipsis;">
-                {{item.firstAuthor}}
+                {{item.authorYear}}
               </div>
               <div style="  display: -webkit-box;
                     -webkit-line-clamp: 4;
@@ -230,8 +230,8 @@ export default {
         });
       }else if(this.sort == 'Author A-Z'){
         newVal.sort(function(a, b) {
-          let nameA = a.firstAuthor[0].toLowerCase();
-          let nameB = b.firstAuthor[0].toLowerCase();
+          let nameA = a.authorYear[0].toLowerCase();
+          let nameB = b.authorYear[0].toLowerCase();
           if (nameA < nameB) {
             return -1;  
           }
@@ -242,8 +242,8 @@ export default {
         });
       }else if(this.sort == 'Author Z-A'){
         newVal.sort(function(a, b) {
-          let firstLetterA = a.firstAuthor[0].toLowerCase();
-          let firstLetterB = b.firstAuthor[0].toLowerCase();
+          let firstLetterA = a.authorYear[0].toLowerCase();
+          let firstLetterB = b.authorYear[0].toLowerCase();
 
           if (firstLetterA > firstLetterB) {
             return -1;  
