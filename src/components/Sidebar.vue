@@ -30,6 +30,15 @@ export default {
       }
       
       const data = await response.json();
+
+      // Sort data by the first letter of the title
+      data.data.sort((a, b) => {
+            const titleA = a.title.charAt(0).toLowerCase();
+            const titleB = b.title.charAt(0).toLowerCase();
+            if (titleA < titleB) return -1;
+            if (titleA > titleB) return 1;
+            return 0;
+        });
       
       let bibEntries = '';
       // 处理每个返回的数据项
