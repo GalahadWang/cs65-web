@@ -4,7 +4,7 @@
     <router-link to="/" class="sidebar-link"><i class="el-icon-menu"></i>&nbsp;&nbsp;Home</router-link>
     <router-link to="/dashboard" class="sidebar-link"><i class="el-icon-data-board"></i>&nbsp;&nbsp;Dashboard</router-link>
     <router-link to="/Search" class="sidebar-link"><i class="el-icon-search"></i>&nbsp;&nbsp;Search</router-link>
-    <button @click="downloadCitation" class="download-button"><i class="el-icon-download"></i>&nbsp;&nbsp;Download</button>
+    <button @click="downloadCitation" class="download-button"><i class="el-icon-download"></i>&nbsp;&nbsp;Download Citation</button>
   </div>
 </template>
 
@@ -37,12 +37,11 @@ export default {
         const { firstAuthor, year, title, doi, authorYear } = item;
 
         // 将作者和年份解析为数组
-        const authorsAndYear = authorYear.split(/\.[:|,] /);
-        const authors = authorsAndYear.slice(0, -1); // 去除最后的年份部分
-        const parsedYear = authorsAndYear[authorsAndYear.length - 1]; // 获取年份部分
+        const authors = authorYear.slice(0, -6); // 去除最后的年份部分
+        const parsedYear = authorYear.slice(-4); // 获取年份部分
 
         // 构建哈佛格式的引用
-        const harvardCitation = `${authors.join('; ')} (${parsedYear}) "${title}", DOI: ${doi}`;
+        const harvardCitation = `${authors} (${parsedYear}) "${title}", DOI: ${doi}`;
         
         const bibEntry = `@article{${doi},\n` + 
         `  author = {${authors}},\n` + 
@@ -52,6 +51,7 @@ export default {
         ` }\n\n`;
 
         bibEntries += bibEntry;
+        
         console.log("Harvard Format:", harvardCitation);
         console.log("BibTeX Format:", bibEntry);
       }
@@ -129,17 +129,29 @@ export default {
 
 /* 圆角按钮样式 */
 .download-button {
-  padding: 20px 20px;
-  background-color: #786add;
+  margin: 10px;
+  margin-top: auto;
+  padding: 20px; /* 减少 padding 使按钮不要太高 */
+  background-color: #8071ed;
   color: white;
   border: none;
-  border-radius: 15px; /* 圆角半径设置为按钮高度的一半 */
+  border-radius: 10px; /* 圆角半径设置为按钮高度的一半 */
   cursor: pointer;
   transition: background-color 0.3s;
   text-align: center;
+  display: flex; /* 使用 Flexbox 布局 */
+  flex-direction: column; /* 设置为垂直方向排列 */
+  align-items: center; /* 水平居中 */
+  justify-content: center; /* 垂直居中 */
 }
 
+/* 悬停时的样式 */
 .download-button:hover {
-  background-color: #5A4BD1;
+  background-color: #aaa0f3;
+}
+
+/* 图标样式 */
+.download-button i {
+  margin-bottom: 5px; /* 图标下移一些 */
 }
 </style>
