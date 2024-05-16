@@ -172,10 +172,10 @@ export default {
             return this.desOptions.filter(desoption => desoption.typeId === this.paValue);
         },
         generateKeyword() {
-            let select_one = this.value1 == "Yes" ? "Physical impairment/limitations" : ""
-            let select_two = this.value2 == "Yes" ? " & Cognitive impairment or low mood as inclusion criterion" : ""
+            let SelectOne = this.value1 == "Yes" ? "Physical impairment/limitations" : ""
+            let SelectTwo = this.value2 == "Yes" ? " & Cognitive impairment or low mood as inclusion criterion" : ""
             
-            let generateKey =  select_one + select_two + " " + this.paValue
+            let generateKey =  SelectOne + SelectTwo + " " + this.paValue
             return generateKey
         }
     },
@@ -199,15 +199,13 @@ export default {
                 .then(response => {
                     try {
                         console.log('Response:', response.data);
-                        console.log(typeof response.data.data.MVPA)
-                        this.chartOptions.series[0].data = this.covertResponseData(response.data.data)
+                        console.log(typeof response.data.data.MVPA);
+                        this.chartOptions.series[0].data = this.covertResponseData(response.data.data);
 
                         this.myChart.setOption(this.chartOptions)
-                    }
-                    catch (error) {
+                    } catch (error) {
                         console.log("Error:", error.message)
                     }
-
 
                 })
                 .catch(error => {
@@ -290,6 +288,5 @@ export default {
     margin-left: 20px;
     width: 400px;
 }
-
 
 </style>

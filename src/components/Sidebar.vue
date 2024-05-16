@@ -41,6 +41,8 @@ export default {
         });
       
       let bibEntries = '';
+      let harvardCitations = '';
+
       // 处理每个返回的数据项
       for (const item of data.data) {
         const { firstAuthor, year, title, doi, authorYear } = item;
@@ -50,7 +52,7 @@ export default {
         const parsedYear = authorYear.slice(-4); // 获取年份部分
 
         // 构建哈佛格式的引用
-        const harvardCitation = `${authors} (${parsedYear}) "${title}", DOI: ${doi}`;
+        const harvardCitation = `\n\n${authors} (${parsedYear}) "${title}", DOI: ${doi}`;
         
         const bibEntry = `@article{${doi},\n` + 
         `  author = {${authors}},\n` + 
@@ -60,11 +62,11 @@ export default {
         ` }\n\n`;
 
         bibEntries += bibEntry;
-        
-        console.log("Harvard Format:", harvardCitation);
-        console.log("BibTeX Format:", bibEntry);
+        harvardCitations += harvardCitation;
       }
       
+      console.log("Harvard Format:\n", harvardCitations);
+
       // // 构建文献引用
       // const references = data.data.map(item => {
       //   // 删除倒数第六位
