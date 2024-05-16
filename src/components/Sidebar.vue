@@ -11,28 +11,34 @@
 <script>
 export default {
   name: 'Sidebar',
+  props: {
+    showData: {}
+  },
   methods: {
   async downloadCitation() {
     try {
-      const response = await fetch('http://localhost:8081/maindata/mainSearch', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          typeOfPA: ["Overall activity"],
-          paOutcomesReported: ["Yes"]
-        })
-      });
+      // const response = await fetch('http://localhost:8081/maindata/mainSearch', {
+      //   method: 'POST',
+      //   headers: {
+      //     'Content-Type': 'application/json'
+      //   },
+      //   body: JSON.stringify({
+      //     typeOfPA: ["Overall activity"],
+      //     paOutcomesReported: ["Yes"]
+      //   })
+      // });
       
-      if (!response.ok) {
-        throw new Error('Network response was not ok');
-      }
+      // if (!response.ok) {
+      //   throw new Error('Network response was not ok');
+      // }
       
-      const data = await response.json();
-
+      //const data = await response.json();
+      // 深拷贝 showData 数组
+      const data = JSON.parse(JSON.stringify(this.showData));
+      //const data = this.showData;
+      console.log(data);
       // Sort data by the first letter of the title
-      data.data.sort((a, b) => {
+      data.sort((a, b) => {
             const titleA = a.title.charAt(0).toLowerCase();
             const titleB = b.title.charAt(0).toLowerCase();
             if (titleA < titleB) return -1;
@@ -41,10 +47,10 @@ export default {
         });
       
       let bibEntries = '';
-      let harvardCitations = '';
+      let harvardCitations = [];
 
       // 处理每个返回的数据项
-      for (const item of data.data) {
+      for (const item of data) {
         const { firstAuthor, year, title, doi, authorYear } = item;
 
         // 将作者和年份解析为数组
@@ -62,10 +68,18 @@ export default {
         ` }\n\n`;
 
         bibEntries += bibEntry;
-        harvardCitations += harvardCitation;
+        harvardCitations.push(harvardCitation);
       }
-      
-      console.log("Harvard Format:\n", harvardCitations);
+
+      // 对哈佛引用数组按作者的首字母排序
+      harvardCitations.sort((a, b) => {
+          const authorA = a.split(' ')[0].toLowerCase(); // 获取第一个作者名的首字母
+          const authorB = b.split(' ')[0].toLowerCase(); // 获取第一个作者名的首字母
+          if (authorA < authorB) return -1;
+          if (authorA > authorB) return 1;
+          return 0;
+        });
+      console.log("Harvard Format sorted by initial letter:\n", harvardCitations.join('\n'));
 
       // // 构建文献引用
       // const references = data.data.map(item => {
@@ -112,7 +126,7 @@ export default {
 }
 </script>
 
-<style>
+<style scoped>
 .sidebar {
   position: fixed;
   top: 0;
@@ -128,7 +142,7 @@ export default {
 }
 
 .sidebar-link {
-  padding: 30px;
+  padding: 40px;
   color: white;
   text-decoration: none;
   text-align: center;

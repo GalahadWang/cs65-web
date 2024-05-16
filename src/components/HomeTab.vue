@@ -1,5 +1,6 @@
 <template>
   <div class="homeContent">
+    <Sidebar :showData="showData" />
     <div class="topView">
       <div class="searchLayout">
         <input class="text" placeholder="Exercise for the elderly" v-model='titleStr' />
@@ -107,7 +108,11 @@
   </div>
 </template>
 <script>
+import Sidebar from './Sidebar.vue';
 export default {
+  components: {
+    Sidebar
+  },
   data() {
     return {
       data: this.baseData,
