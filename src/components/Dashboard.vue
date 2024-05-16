@@ -376,6 +376,57 @@ export default {
     handleImageClick () {
     },
     handleAreaClick (name) {
+      if(name == "1.4.1"){
+        axios.post('http://localhost:8081/maindata/specialValue', {number: 1})
+        .then(response => {
+          this.baseData = response.data
+        })
+        .catch(error => {
+          console.error(error);
+        });
+        return;
+      }
+      if(name == "2.2.1"){
+        axios.post('http://localhost:8081/maindata/specialValue', {number: 2})
+        .then(response => {
+          this.baseData = response.data
+        })
+        .catch(error => {
+          console.error(error);
+        });
+        return;
+      }
+      if(name == "2.6.1"){
+        axios.post('http://localhost:8081/maindata/specialValue', {number: 3})
+        .then(response => {
+          this.baseData = response.data
+        })
+        .catch(error => {
+          console.error(error);
+        });
+        return;
+      }
+      if(name == "3.2.1"){
+        axios.post('http://localhost:8081/maindata/specialValue', {number: 4})
+        .then(response => {
+          this.baseData = response.data
+        })
+        .catch(error => {
+          console.error(error);
+        });
+        return;
+      }
+      if(name == "3.1.1"){
+        axios.post('http://localhost:8081/maindata/specialValue', {number: 5})
+        .then(response => {
+          this.baseData = response.data
+        })
+        .catch(error => {
+          console.error(error);
+        });
+        return;
+      }
+
       const [fig, row, col] = name.split('.');
       
       if(fig != 4){
