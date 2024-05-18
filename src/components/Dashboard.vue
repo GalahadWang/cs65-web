@@ -122,7 +122,7 @@ export default {
     attributes: [
       { figs: 1,
         rowsTitle:["typeOfPA","typeOfPA","typeOfPA","typeOfPA",],
-        rows: [[],["Overall activity"],["Structured exercise"],["Recreation"]],
+        rows: [[],["Overall activity"],["Structured exercise","Exercise-based videogame"],["Recreation","Competitive sport"]],
         cols: [
           [""],
           ["paOutcomesReported"],
@@ -150,7 +150,7 @@ export default {
       },
       { figs: 3,
         rowsTitle:["typeOfPA","typeOfPADescription","typeOfPADescription","typeOfPADescription","typeOfPADescription","typeOfPA",],
-        rows: [["Recreation"],["Tai Chi "],["Yoga","Pilates"],["Dance "],[""],["Competitive sport"]],
+        rows: [["Recreation","Competitive sport"],["Tai Chi "],["Yoga","Pilates"],["Dance "],[""],["Competitive sport"]],
         cols: [
           [""],
           ["paOutcomesReported"],
@@ -418,7 +418,17 @@ export default {
         return;
       }
       if(name == "3.1.1"){
-        axios.post(`${API_CONFIG.getBaseUrl()}/maindata/specialValue`, {number: 5})
+        axios.post(`${API_CONFIG.getBaseUrl()}/maindata/specialValue`, {number: 1})
+        .then(response => {
+          this.baseData = response.data
+        })
+        .catch(error => {
+          console.error(error);
+        });
+        return;
+      }
+      if(name == "2.5.1"){
+        axios.post(`${API_CONFIG.getBaseUrl()}/maindata/mainSearchFirstColumn`, {"typeOfPADescription": ["Endurance (other)"]})
         .then(response => {
           this.baseData = response.data
         })
