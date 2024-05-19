@@ -4,12 +4,12 @@
         <div class="filter-container">
             <h2>Population</h2>
             <h4>Physical impairment/limitations as inclusion criterion</h4>
-            <el-select class="filter-options" v-model="value1" placeholder="Please select" clearable  @focus="generateText">
+            <el-select class="filter-options" v-model="value1" placeholder="Please select" clearable >
                 <el-option v-for="item in boolOptions" :key="item.value" :label="item.label" :value="item.value">
                 </el-option>
             </el-select>
             <h4 style="margin-left: 20px;">Cognitive impairment or low mood as inclusion criterion</h4>
-            <el-select class="filter-options" v-model="value2" placeholder="Please select" clearable  @focus="generateText">
+            <el-select class="filter-options" v-model="value2" placeholder="Please select" clearable  >
                 <el-option v-for="item in cogBoolOptions" :key="item.value" :label="item.label" :value="item.value">
                 </el-option>
             </el-select>
@@ -18,17 +18,17 @@
         <div class="filter-container">
             <h2>Intervention details</h2>
             <h4>Type of physical activity (PA)</h4>
-            <el-select class="filter-options" v-model="paValue" placeholder="Please select" clearable  @focus="generateText">
+            <el-select class="filter-options" v-model="paValue" placeholder="Please select" clearable  >
                 <el-option v-for="item in paOptions" :key="item.value" :label="item.label" :value="item.label">
                 </el-option>
             </el-select>
             <h4 style="margin-left: 20px;">Type of PA| Description</h4>
-            <el-select class="filter-options" v-model="desValue" multiple placeholder="Please select" clearable  @focus="generateText">
+            <el-select class="filter-options" v-model="desValue" multiple placeholder="Please select" clearable >
                 <el-option v-for="item in filteredDevOptions" :key="item.value" :label="item.label" :value="item.label">
                 </el-option>
             </el-select>
             <h4 style="margin-left: 20px;">Primary location</h4>
-            <el-select class="filter-options" v-model="locValue" multiple placeholder="Please select" clearable  @focus="generateText">
+            <el-select class="filter-options" v-model="locValue" multiple placeholder="Please select" clearable >
                 <el-option v-for="item in locOptions" :key="item.value" :label="item.label" :value="item.label">
                 </el-option>
             </el-select>
@@ -37,7 +37,7 @@
         <div class="filter-container">
             <h2>Outcomes</h2>
             <el-select class="filter-options" style="width: 600px; height: 55px; " v-model="value3"
-                placeholder="Please select" clearable @focus="generateText">
+                placeholder="Please select" clearable>
                 <el-option v-for="item in outOptions" :key="item.value" :label="item.label" :value="item.value">
                 </el-option>
             </el-select>
@@ -193,6 +193,14 @@ export default {
             let generateKey = select_one + select_two + " " + this.paValue
             return generateKey
         }
+    },
+    watch: {
+    value1: 'generateText',
+    value2: 'generateText',
+    paValue: 'generateText',
+    desValue: 'generateText',
+    locValue: 'generateText',
+    value3: 'generateText'
     },
     methods: {
         initEcharts() {
