@@ -46,7 +46,7 @@
         <div class="search-container">
             <el-input readonly class="search-box" type="textarea" v-model="generatedText"
                 placeholder="Generated Keyword"></el-input>
-            <el-button class="search-button" type="primary" @click="onSearch">Search</el-button>
+            <el-button class="search-button" type="primary" @click="onSearch">Generate Result</el-button>
         </div>
 
         <div class="pie-chart-container">
