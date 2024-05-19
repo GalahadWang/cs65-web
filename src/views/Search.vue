@@ -35,7 +35,10 @@
         </div>
 
         <div class="filter-container">
-            <h2>Outcomes</h2>
+            <div>
+                <h2>Outcomes</h2>
+                <p>(must be selected)</p>
+            </div>
             <el-select class="filter-options" style="width: 600px; height: 55px; " v-model="value3"
                 placeholder="Please select" clearable>
                 <el-option v-for="item in outOptions" :key="item.value" :label="item.label" :value="item.value">
