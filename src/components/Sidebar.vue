@@ -1,9 +1,9 @@
 <!-- Sidebar.vue -->
 <template>
   <div class="sidebar">
-    <router-link to="/" class="sidebar-link"><i class="el-icon-menu"></i>&nbsp;&nbsp;Home</router-link>
+    <router-link to="/" class="sidebar-link"><i class="el-icon-s-home"></i>&nbsp;&nbsp;Home</router-link>
     <router-link to="/dashboard" class="sidebar-link"><i class="el-icon-data-board"></i>&nbsp;&nbsp;Dashboard</router-link>
-    <router-link to="/Search" class="sidebar-link"><i class="el-icon-search"></i>&nbsp;&nbsp;Search</router-link>
+    <router-link to="/Search" class="sidebar-link"><i class="el-icon-s-data"></i>&nbsp;&nbsp;Positive Result</router-link>
     <button @click="downloadCitation" class="download-button"><i class="el-icon-download"></i>&nbsp;&nbsp;Download Citation</button>
   </div>
 </template>
@@ -142,7 +142,7 @@ export default {
 }
 
 .sidebar-link {
-  padding: 40px;
+  padding: 35px;
   color: white;
   text-decoration: none;
   text-align: center;
