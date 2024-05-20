@@ -82,7 +82,8 @@ import * as echarts from "echarts";
 import DocumentList from "@/components/HomeTab.vue";
 import axios from 'axios';
 import { GoogleGenerativeAI } from "@google/generative-ai";
-import API_CONFIG from '../apiConfig/apiConfig'
+import API_CONFIG from '../apiConfig/apiConfig';
+import { Message } from 'element-ui';
 
 export default {
     components: {
@@ -223,8 +224,11 @@ export default {
             axios.post(url, data)
                 .then(response => {
                     try {
-                        console.log('Response:', response.data);
-                        console.log(typeof response.data.data.MVPA)
+                        const { code, message } = response.data;
+                        if(code == 50000) {
+                            Message.error(message || 'Server error!');
+                        }
+                        console.log(response.data)
                         this.chartOptions.series[0].data = this.covertResponseData(response.data.data)
 
                         this.myChart.setOption(this.chartOptions)
@@ -232,7 +236,6 @@ export default {
                     catch (error) {
                         console.log("Error:", error.message)
                     }
-
 
                 })
                 .catch(error => {
@@ -259,6 +262,7 @@ export default {
              return result
         },
         covertResponseData(res) {
+            console.log(res)
             this.tableColumns.length = 0
             this.tableData.length = 0
 
