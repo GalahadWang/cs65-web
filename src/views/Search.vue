@@ -4,12 +4,12 @@
         <div class="filter-container">
             <h2>Population</h2>
             <h4>Physical impairment/limitations as inclusion criterion</h4>
-            <el-select class="filter-options" v-model="value1" placeholder="Please select" clearable >
+            <el-select class="filter-options" v-model="value1" placeholder="Please select" clearable>
                 <el-option v-for="item in boolOptions" :key="item.value" :label="item.label" :value="item.value">
                 </el-option>
             </el-select>
             <h4 style="margin-left: 20px;">Cognitive impairment or low mood as inclusion criterion</h4>
-            <el-select class="filter-options" v-model="value2" placeholder="Please select" clearable  >
+            <el-select class="filter-options" v-model="value2" placeholder="Please select" clearable>
                 <el-option v-for="item in cogBoolOptions" :key="item.value" :label="item.label" :value="item.value">
                 </el-option>
             </el-select>
@@ -18,17 +18,17 @@
         <div class="filter-container">
             <h2>Intervention details</h2>
             <h4>Type of physical activity (PA)</h4>
-            <el-select class="filter-options" v-model="paValue" placeholder="Please select" clearable  >
+            <el-select class="filter-options" v-model="paValue" placeholder="Please select" clearable>
                 <el-option v-for="item in paOptions" :key="item.value" :label="item.label" :value="item.label">
                 </el-option>
             </el-select>
             <h4 style="margin-left: 20px;">Type of PA| Description</h4>
-            <el-select class="filter-options" v-model="desValue" multiple placeholder="Please select" clearable >
+            <el-select class="filter-options" v-model="desValue" multiple placeholder="Please select" clearable>
                 <el-option v-for="item in filteredDevOptions" :key="item.value" :label="item.label" :value="item.label">
                 </el-option>
             </el-select>
             <h4 style="margin-left: 20px;">Primary location</h4>
-            <el-select class="filter-options" v-model="locValue" multiple placeholder="Please select" clearable >
+            <el-select class="filter-options" v-model="locValue" multiple placeholder="Please select" clearable>
                 <el-option v-for="item in locOptions" :key="item.value" :label="item.label" :value="item.label">
                 </el-option>
             </el-select>
@@ -65,7 +65,8 @@
         </div>
 
         <div>
-            <el-table :data="tableData" v-if="tableData.length > 0" style="margin: 0 auto; max-width: fit-content; margin-top: 30px;">
+            <el-table :data="tableData" v-if="tableData.length > 0"
+                style="margin: 0 auto; max-width: fit-content; margin-top: 30px;">
                 <el-table-column v-for="column in tableColumns" :key="column.prop" :prop="column.prop"
                     :label="column.prop" :width="180">
                 </el-table-column>
@@ -127,15 +128,15 @@ export default {
                 { typeId: 'Overall activity', label: 'Not applicable', value: '3' },
                 { typeId: 'Competitive Sport', label: 'Golf', value: '4' },
                 { typeId: 'Excecise-based videogame', label: 'Not applicable', value: '5' },
-                { typeId: 'Recreation', label: 'Dance', value: '7' },
+                { typeId: 'Recreation', label: 'Dance ', value: '7' },
                 { typeId: 'Recreation', label: 'Pilates', value: '8' },
-                { typeId: 'Recreation', label: 'Tai Chi', value: '9' },
+                { typeId: 'Recreation', label: 'Tai Chi ', value: '9' },
                 { typeId: 'Recreation', label: 'Yoga', value: '10' },
-                { typeId: 'Structured exercise', label: 'Multi-component', value: '1' },
+                { typeId: 'Structured exercise', label: 'Multi-component ', value: '1' },
                 { typeId: 'Structured exercise', label: 'Strength, resistance, power', value: '2' },
-                { typeId: 'Structured exercise', label: 'Balance, functional, neuromotor', value: '11' },
+                { typeId: 'Structured exercise', label: 'Balance, functional, neuromotor ', value: '11' },
                 { typeId: 'Structured exercise', label: 'Walking/wheeling ', value: '12' },
-                { typeId: 'Structured exercise', label: 'Endurance (other) ', value: '13' },
+                { typeId: 'Structured exercise', label: 'Endurance (other)', value: '13' },
             ],
             locOptions: [
                 { label: 'Own home', value: '1' },
@@ -198,12 +199,12 @@ export default {
         }
     },
     watch: {
-    value1: 'generateText',
-    value2: 'generateText',
-    paValue: 'generateText',
-    desValue: 'generateText',
-    locValue: 'generateText',
-    value3: 'generateText'
+        value1: 'generateText',
+        value2: 'generateText',
+        paValue: 'generateText',
+        desValue: 'generateText',
+        locValue: 'generateText',
+        value3: 'generateText'
     },
     methods: {
         initEcharts() {
@@ -240,12 +241,22 @@ export default {
         },
         processPostData() {
             let postData = {
+                "physImpAsInclusionCriterion": this.generateBoolVal(this.value1),
+                "cogImpLowMoodAsInclusionCriterion": this.generateBoolVal(this.value2),
                 "typeOfPA": this.paValue == "" ? [] : [this.paValue],
                 "typeOfPADescription": this.desValue || [],
                 "primaryLocation": this.locValue || [],
                 [this.value3]: ["Yes"]
             };
             return postData
+        },
+        generateBoolVal(criValue) {
+            let result =  criValue === '' ? 
+             null : 
+             criValue.includes('not') ? 
+             ['No'] : 
+             ['Yes'];
+             return result
         },
         covertResponseData(res) {
             this.tableColumns.length = 0
@@ -284,14 +295,14 @@ export default {
             if (!options.trim()) {
                 console.log("String is empty, function will terminate.");
                 this.generatedText = "Generated Keyword"
-                return; 
+                return;
             }
- 
+
             // For text-only input, use the gemini-pro model
             const model = genAI.getGenerativeModel({ model: "gemini-pro" });
-            let prompt = 
-            "Summarize the Fllowing filter options into a smooth and coherent sentence, describing the selected content in just one sentence."+
-            this.value1 + this.value2 + this.value3 + this.paValue + this.desValue + this.locValue 
+            let prompt =
+                "Summarize the Fllowing filter options into a smooth and coherent sentence, describing the selected content in just one sentence." +
+                this.value1 + this.value2 + this.value3 + this.paValue + this.desValue + this.locValue
             const result = await model.generateContent(prompt);
             const response = await result.response;
             this.generatedText = response.text();
