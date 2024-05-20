@@ -128,14 +128,14 @@ export default {
                 { typeId: 'Overall activity', label: 'Not applicable', value: '3' },
                 { typeId: 'Competitive Sport', label: 'Golf', value: '4' },
                 { typeId: 'Excecise-based videogame', label: 'Not applicable', value: '5' },
-                { typeId: 'Recreation', label: 'Dance ', value: '7' },
+                { typeId: 'Recreation', label: 'Dance ', value: '7' },
                 { typeId: 'Recreation', label: 'Pilates', value: '8' },
-                { typeId: 'Recreation', label: 'Tai Chi ', value: '9' },
+                { typeId: 'Recreation', label: 'Tai Chi ', value: '9' },
                 { typeId: 'Recreation', label: 'Yoga', value: '10' },
-                { typeId: 'Structured exercise', label: 'Multi-component ', value: '1' },
-                { typeId: 'Structured exercise', label: 'Strength, resistance, power', value: '2' },
-                { typeId: 'Structured exercise', label: 'Balance, functional, neuromotor ', value: '11' },
-                { typeId: 'Structured exercise', label: 'Walking/wheeling ', value: '12' },
+                { typeId: 'Structured exercise', label: 'Multi-component ', value: '1' },
+                { typeId: 'Structured exercise', label: 'Strength, resistance, power ', value: '2' },
+                { typeId: 'Structured exercise', label: 'Balance, functional, neuromotor ', value: '11' },
+                { typeId: 'Structured exercise', label: 'Walking/wheeling ', value: '12' },
                 { typeId: 'Structured exercise', label: 'Endurance (other)', value: '13' },
             ],
             locOptions: [
@@ -251,10 +251,10 @@ export default {
             return postData
         },
         generateBoolVal(criValue) {
-            let result =  criValue === '' ? 
-             null : 
-             criValue.includes('not') ? 
-             ['No'] : 
+            let result =  criValue === '' ?
+             null :
+             criValue.includes('not') ?
+             ['No'] :
              ['Yes'];
              return result
         },
