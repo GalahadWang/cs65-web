@@ -112,6 +112,7 @@
 <script>
 import DocumentList from './HomeTab.vue';
 import axios from 'axios';
+import API_CONFIG from '../apiConfig/apiConfig';
 export default {
   components: {
     DocumentList
@@ -121,7 +122,7 @@ export default {
     attributes: [
       { figs: 1,
         rowsTitle:["typeOfPA","typeOfPA","typeOfPA","typeOfPA",],
-        rows: [[],["Overall activity"],["Structured exercise"],["Recreation"]],
+        rows: [[],["Overall activity"],["Structured exercise","Exercise-based videogame"],["Recreation","Competitive sport"]],
         cols: [
           [""],
           ["paOutcomesReported"],
@@ -149,7 +150,7 @@ export default {
       },
       { figs: 3,
         rowsTitle:["typeOfPA","typeOfPADescription","typeOfPADescription","typeOfPADescription","typeOfPADescription","typeOfPA",],
-        rows: [["Recreation"],["Tai Chi "],["Yoga","Pilates"],["Dance "],[""],["Competitive sport"]],
+        rows: [["Recreation","Competitive sport"],["Tai Chi "],["Yoga","Pilates"],["Dance "],[""],["Competitive sport"]],
         cols: [
           [""],
           ["paOutcomesReported"],
@@ -377,7 +378,7 @@ export default {
     },
     handleAreaClick (name) {
       if(name == "1.4.1"){
-        axios.post('http://localhost:8081/maindata/specialValue', {number: 1})
+        axios.post(`${API_CONFIG.getBaseUrl()}/maindata/specialValue`, {number: 1})
         .then(response => {
           this.baseData = response.data
         })
@@ -387,7 +388,7 @@ export default {
         return;
       }
       if(name == "2.2.1"){
-        axios.post('http://localhost:8081/maindata/specialValue', {number: 2})
+        axios.post(`${API_CONFIG.getBaseUrl()}/maindata/specialValue`, {number: 2})
         .then(response => {
           this.baseData = response.data
         })
@@ -397,7 +398,7 @@ export default {
         return;
       }
       if(name == "2.6.1"){
-        axios.post('http://localhost:8081/maindata/specialValue', {number: 3})
+        axios.post(`${API_CONFIG.getBaseUrl()}/maindata/specialValue`, {number: 3})
         .then(response => {
           this.baseData = response.data
         })
@@ -407,7 +408,7 @@ export default {
         return;
       }
       if(name == "3.2.1"){
-        axios.post('http://localhost:8081/maindata/specialValue', {number: 4})
+        axios.post(`${API_CONFIG.getBaseUrl()}/maindata/specialValue`, {number: 4})
         .then(response => {
           this.baseData = response.data
         })
@@ -417,7 +418,17 @@ export default {
         return;
       }
       if(name == "3.1.1"){
-        axios.post('http://localhost:8081/maindata/specialValue', {number: 5})
+        axios.post(`${API_CONFIG.getBaseUrl()}/maindata/specialValue`, {number: 1})
+        .then(response => {
+          this.baseData = response.data
+        })
+        .catch(error => {
+          console.error(error);
+        });
+        return;
+      }
+      if(name == "2.5.1"){
+        axios.post(`${API_CONFIG.getBaseUrl()}/maindata/mainSearchFirstColumn`, {"typeOfPADescription": ["Endurance (other)"]})
         .then(response => {
           this.baseData = response.data
         })
@@ -440,7 +451,7 @@ export default {
           [colString]:["Yes"]
         };
         
-        axios.post('http://localhost:8081/maindata/mainSearch', postData)
+        axios.post(`${API_CONFIG.getBaseUrl()}/maindata/mainSearch`, postData)
         .then(response => {
           this.baseData = response.data
         })
@@ -455,7 +466,7 @@ export default {
             [rowsTitleString]:rowString,
           };
 
-          axios.post('http://localhost:8081/maindata/mainSearchFirstColumn', postData)
+          axios.post(`${API_CONFIG.getBaseUrl()}/maindata/mainSearchFirstColumn`, postData)
           .then(response => {
             this.baseData = response.data
           })
@@ -473,7 +484,7 @@ export default {
           [colString]:["Yes"]
         };
         
-        axios.post('http://localhost:8081/maindata/figFive', postData)
+        axios.post(`${API_CONFIG.getBaseUrl()}/maindata/figFive`, postData)
         .then(response => {
           this.baseData = response.data
         })
@@ -487,7 +498,7 @@ export default {
             [rowString]:["Yes"]
           };
 
-          axios.post('http://localhost:8081/maindata/figFiveFirstColumn', postData)
+          axios.post(`${API_CONFIG.getBaseUrl()}/maindata/figFiveFirstColumn`, postData)
           .then(response => {
             this.baseData = response.data
           })
