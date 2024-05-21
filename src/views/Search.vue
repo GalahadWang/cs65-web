@@ -68,7 +68,7 @@
             <el-table :data="tableData" v-if="tableData.length > 0"
                 style="margin: 0 auto; max-width: fit-content; margin-top: 30px;">
                 <el-table-column v-for="column in tableColumns" :key="column.prop" :prop="column.prop"
-                    :label="column.prop" :width="180">
+                    :label="column.prop" :width="140">
                 </el-table-column>
             </el-table>
         </div>
